@@ -482,7 +482,7 @@
     <p class="note">찬반이 갈리는 쟁점이 없는 이슈입니다. 언론사마다 무엇에 초점을 뒀는지만 정리했습니다.</p>
   </section>
   <details class="fold" open><summary>언론사별 보도 초점 <small>2갈래</small></summary><div class="fold-body"><div class="grp"><b>조 원장 발언과 대안 전달 중심</b><span class="who">한겨레, 한국일보, 한국경제, 매일경제</span><span class="what">강연 발언과 제안한 대안을 정리하고, 한국일보는 대통령 지지율 최저치 배경을, 매일경제는 &#x27;손난로·온돌&#x27; 비유와 배경 설명을 덧붙임</span></div><div class="grp"><b>여당 지지율 하락 맥락 설명</b><span class="who">조선일보</span><span class="what">조 원장 발언과 함께, 지지율이 떨어지자 현금 지급으로 반전을 노린다는 분석과 범여권 내 이견이라는 구도를 실음</span></div></div></details>
-  
+  <section class="block cmt"><h2>댓글 반응 <small class="c-meta">유튜브 댓글 0개 기준 · 여론조사 아님</small></h2><p class="c-head">분석할 댓글이 모이지 않아 반응을 정리하지 못했다</p><div class="c-box c-oth"><p class="c-box-h"><b>반응 주제</b><span>0개</span></p><p class="c-empty">모인 반응이 없습니다</p></div></section>
   <details class="fold"><summary>공통 사실 더보기 <small>4개</small></summary><div class="fold-body"><ul class="facts"><li>조국 혁신정책연구원장이 19일 울산상공회의소 강연에서 김민석 대표의 국민배당 구상을 비판했다</li><li>조 원장은 &quot;100만원이 들어오면 고맙다며 민주당을 찍겠느냐&quot;, &quot;돈 받고 욕하면서 다른 당을 찍는다&quot;고 말했다</li><li>대안으로 고품질 공공주택 확대, 간병비 국가책임제, 지역 본사제·복수 본사제를 통한 기업 지방 이전을 제안했다</li><li>조 원장은 앞서도 일회성 지원이나 배당으로 끝내려는 정책은 안일하다고 비판한 바 있다</li></ul></div></details>
 
   <nav class="pager"><a class="next" href="20261220-am-02.html"><span>다음 뉴스 →</span>김민석 민주당 대표 이틀째 호남 방문, 국민의힘은 대구 행진과 서울 문화제로 탄핵 반대 여론전</a></nav>
@@ -520,7 +520,23 @@
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && opener) { const o = opener; closeTip(); o.focus(); } });
   })();
 </script>
-
+<script>
+document.querySelectorAll('.cmt').forEach(function (sec) {
+  var tip = sec.querySelector('.c-tip');
+  if (!tip) return;
+  var base = tip.textContent;
+  sec.querySelectorAll('.c-bar').forEach(function (bar) {
+    if (bar.closest('.c-ch')) return;
+    bar.querySelectorAll('.c-seg').forEach(function (s) {
+      function show() { bar.querySelectorAll('.c-seg').forEach(function (o) { o.classList.toggle('on', o === s); }); tip.textContent = s.dataset.tip; }
+      s.addEventListener('click', show);
+      s.addEventListener('mouseenter', show);
+      s.addEventListener('focus', show);
+    });
+    bar.addEventListener('mouseleave', function () { if (!bar.querySelector('.c-seg:focus')) { bar.querySelectorAll('.c-seg').forEach(function (o) { o.classList.remove('on'); }); tip.textContent = base; } });
+  });
+});
+</script>
 <!-- 공통 푸딩 메뉴: 개인 메모는 브라우저 저장, 게시판은 준비 중. -->
 <style>
   html.show-intro .pf-root { visibility: hidden; }

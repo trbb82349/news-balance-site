@@ -475,7 +475,7 @@
     <p class="note">찬반이 갈리는 쟁점이 없는 이슈입니다. 언론사마다 무엇에 초점을 뒀는지만 정리했습니다.</p>
   </section>
   <details class="fold" open><summary>언론사별 보도 초점 <small>2갈래</small></summary><div class="fold-body"><div class="grp"><b>계정 비공개 전환 사실 위주</b><span class="who">한겨레, 경향신문, 한국일보, KBS, SBS</span><span class="what">페이스북·인스타 비공개 전환과 블로그·유튜브 정리 경과를 짧게 사실 위주로 전함</span></div><div class="grp"><b>다른 겸직 장관 비교 등 배경 포함</b><span class="who">연합뉴스, 중앙일보, 한국경제</span><span class="what">유튜브 폐쇄 이유와, 같은 의원 출신 장관 3명은 유튜브를 유지한다는 점 등 배경을 함께 정리(한국경제는 엑스만 남았다는 점을 제목에 부각)</span></div></div></details>
-  
+  <section class="block cmt"><h2>댓글 반응 <small class="c-meta">유튜브 댓글 0개 기준 · 여론조사 아님</small></h2><p class="c-head">수집된 댓글이 없어 반응을 정리하지 않았다</p><div class="c-box c-oth"><p class="c-box-h"><b>반응 주제</b><span>0개</span></p><p class="c-empty">모인 반응이 없습니다</p></div></section>
   <details class="fold"><summary>공통 사실 더보기 <small>4개</small></summary><div class="fold-body"><ul class="facts"><li>한준호 행정안전부 장관이 페이스북과 인스타그램 계정을 비공개로 전환했다</li><li>블로그 게시글은 비공개로 돌리고 유튜브 채널 &#x27;한준호TV&#x27;는 앞서 폐쇄했다</li><li>공개 상태로 남은 SNS는 엑스(X) 계정뿐이다</li><li>유튜브 폐쇄는 국무위원이 수익 창출 채널을 운영하는 것이 적절하지 않다는 판단에 따른 것으로 전해졌다</li></ul></div></details>
 
   <nav class="pager"><a class="prev" href="20261219-pm-01.html"><span>← 이전 뉴스</span>고려대 학생총회 탄핵 규탄안 가결…서울대·연세대·이화여대 등 학생총회 추진 확산</a><a class="next" href="20261219-pm-03.html"><span>다음 뉴스 →</span>헌재 토크 콘서트에서 고교생이 탄핵소추 남용 방지책 질문…김상환 헌재소장 &quot;답변할 수 없는 상황&quot;</a></nav>
@@ -513,7 +513,23 @@
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && opener) { const o = opener; closeTip(); o.focus(); } });
   })();
 </script>
-
+<script>
+document.querySelectorAll('.cmt').forEach(function (sec) {
+  var tip = sec.querySelector('.c-tip');
+  if (!tip) return;
+  var base = tip.textContent;
+  sec.querySelectorAll('.c-bar').forEach(function (bar) {
+    if (bar.closest('.c-ch')) return;
+    bar.querySelectorAll('.c-seg').forEach(function (s) {
+      function show() { bar.querySelectorAll('.c-seg').forEach(function (o) { o.classList.toggle('on', o === s); }); tip.textContent = s.dataset.tip; }
+      s.addEventListener('click', show);
+      s.addEventListener('mouseenter', show);
+      s.addEventListener('focus', show);
+    });
+    bar.addEventListener('mouseleave', function () { if (!bar.querySelector('.c-seg:focus')) { bar.querySelectorAll('.c-seg').forEach(function (o) { o.classList.remove('on'); }); tip.textContent = base; } });
+  });
+});
+</script>
 <!-- 공통 푸딩 메뉴: 개인 메모는 브라우저 저장, 게시판은 준비 중. -->
 <style>
   html.show-intro .pf-root { visibility: hidden; }

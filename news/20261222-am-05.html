@@ -477,7 +477,7 @@
     <p class="note">찬반이 갈리는 쟁점이 없는 이슈입니다. 언론사마다 무엇에 초점을 뒀는지만 정리했습니다.</p>
   </section>
   <details class="fold" open><summary>언론사별 보도 초점 <small>2갈래</small></summary><div class="fold-body"><div class="grp"><b>재가 사실과 보고서 평가 중심</b><span class="who">한국경제, 한국일보, 매일경제</span><span class="what">재가 사실, 김 의장의 경력과 청문회 발언, 보고서가 평가한 직무 역량을 중심으로 전함(한국경제는 위장전입 지적과 야당 불참을 싣지 않음)</span></div><div class="grp"><b>야당 불참과 도덕성 지적 병기</b><span class="who">뉴시스, 한겨레, 노컷뉴스</span><span class="what">보고서 채택이 여당 주도로 이뤄졌고 국민의힘이 불참했다는 점, 위장전입 관련 지적을 함께 전함(한겨레는 탄핵 반발 일정 보이콧 맥락을 언급)</span></div></div></details>
-  
+  <section class="block cmt"><h2>댓글 반응 <small class="c-meta">유튜브 댓글 0개 기준 · 여론조사 아님</small></h2><p class="c-head">모인 댓글이 없어 반응을 정리하지 못했다</p><div class="c-box c-oth"><p class="c-box-h"><b>반응 주제</b><span>0개</span></p><p class="c-empty">모인 반응이 없습니다</p></div></section>
   <details class="fold"><summary>공통 사실 더보기 <small>5개</small></summary><div class="fold-body"><ul class="facts"><li>이재명 대통령이 21일 김규하 합참의장 임명안을 재가했다</li><li>국회 국방위원회가 같은 날 더불어민주당 주도로 인사청문경과보고서를 채택했다</li><li>김 의장은 지난달 30일 국방부 대장급 인선에서 합참의장 후보자로 내정됐고, 청문회는 17일 열렸다</li><li>보고서에는 군사적 전문성 평가와 함께 자녀 위장전입 의혹에 따른 도덕성 지적이 담겼다</li><li>국민의힘은 청문회와 보고서 채택 전체회의에 참석하지 않았다</li></ul></div></details>
 
   <nav class="pager"><a class="prev" href="20261222-am-04.html"><span>← 이전 뉴스</span>당정, 3년 복무 &#x27;기술집약형 부사관&#x27; 도입하는 선택적 모병제 추진</a></nav>
@@ -515,7 +515,23 @@
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && opener) { const o = opener; closeTip(); o.focus(); } });
   })();
 </script>
-
+<script>
+document.querySelectorAll('.cmt').forEach(function (sec) {
+  var tip = sec.querySelector('.c-tip');
+  if (!tip) return;
+  var base = tip.textContent;
+  sec.querySelectorAll('.c-bar').forEach(function (bar) {
+    if (bar.closest('.c-ch')) return;
+    bar.querySelectorAll('.c-seg').forEach(function (s) {
+      function show() { bar.querySelectorAll('.c-seg').forEach(function (o) { o.classList.toggle('on', o === s); }); tip.textContent = s.dataset.tip; }
+      s.addEventListener('click', show);
+      s.addEventListener('mouseenter', show);
+      s.addEventListener('focus', show);
+    });
+    bar.addEventListener('mouseleave', function () { if (!bar.querySelector('.c-seg:focus')) { bar.querySelectorAll('.c-seg').forEach(function (o) { o.classList.remove('on'); }); tip.textContent = base; } });
+  });
+});
+</script>
 <!-- 공통 푸딩 메뉴: 개인 메모는 브라우저 저장, 게시판은 준비 중. -->
 <style>
   html.show-intro .pf-root { visibility: hidden; }

@@ -481,7 +481,7 @@
     <p class="note">찬반이 갈리는 쟁점이 없는 이슈입니다. 언론사마다 무엇에 초점을 뒀는지만 정리했습니다.</p>
   </section>
   <details class="fold" open><summary>언론사별 보도 초점 <small>3갈래</small></summary><div class="fold-body"><div class="grp"><b>기각 사유와 혐의 경위 중심</b><span class="who">연합뉴스, 뉴시스, 중앙일보</span><span class="what">재판부의 기각 사유, 입찰 성능 기준 완화와 합격 처리 경위, 압수수색 등 수사 경과를 전함</span></div><div class="grp"><b>감사 결과와 장비 성능 미달 내용 중심</b><span class="who">경향신문</span><span class="what">감사원 감사 결과로 확인된 검사 보고서 누락, 기준 충족 장비 29대(2.1%) 등 부실 검사 내용을 자세히 전하고 특검의 후속 수사 입장을 실음</span></div><div class="grp"><b>특검 수사기간 연장·수사 성과 중심</b><span class="who">한국일보, 노컷뉴스</span><span class="what">특검이 수사기간 30일 추가 연장을 요청한 사실을 함께 전하고, 노컷뉴스는 앞선 영장 기각 사례를 들어 특검 수사력 논란이 커질 것으로 전망</span></div></div></details>
-  
+  <section class="block cmt"><h2>댓글 반응 <small class="c-meta">유튜브 댓글 0개 기준 · 여론조사 아님</small></h2><p class="c-head">분석할 댓글이 없어 반응 경향을 정리하지 않았다</p><div class="c-box c-oth"><p class="c-box-h"><b>반응 주제</b><span>0개</span></p><p class="c-empty">모인 반응이 없습니다</p></div></section>
   <details class="fold"><summary>공통 사실 더보기 <small>5개</small></summary><div class="fold-body"><ul class="facts"><li>서울중앙지법 김진만 부장판사가 23일 선관위 직원 2명의 구속영장을 모두 기각했다</li><li>기각 사유는 혐의에 다툼의 여지가 있고 도망·증거인멸 염려가 인정되기 어렵다는 것이었다</li><li>특검은 <button type="button" class="term" data-tip="g-1224/03" aria-expanded="false">배임</button>, <button type="button" class="term" data-tip="g-842/03" aria-expanded="false">허위공문서 작성·행사</button>, 공무상비밀누설, <button type="button" class="term" data-tip="g-824/03" aria-expanded="false">입찰방해</button> 혐의로 18일 영장을 청구했다</li><li>2023년 147억 원에 1,381대를 계약했고, 납품 장비 1,181대(85.5%)가 완화된 성능 기준에도 못 미쳤지만 합격 처리됐다</li><li>감사원은 두 사람에 대한 정직 처분을 중앙선관위에 요구했다</li></ul></div></details>
 
   <nav class="pager"><a class="prev" href="20261224-am-02.html"><span>← 이전 뉴스</span>헌재, 재판소원 첫 인용으로 대법원 판결·결정 2건 취소…대법원 후속 절차는 미정</a><a class="next" href="20261224-am-04.html"><span>다음 뉴스 →</span>정부, 한국은행 등 174개 공공기관 지방 이전 계획 발표…한은 노조 삭발·청와대 행진으로 반발</a></nav>
@@ -519,7 +519,23 @@
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && opener) { const o = opener; closeTip(); o.focus(); } });
   })();
 </script>
-
+<script>
+document.querySelectorAll('.cmt').forEach(function (sec) {
+  var tip = sec.querySelector('.c-tip');
+  if (!tip) return;
+  var base = tip.textContent;
+  sec.querySelectorAll('.c-bar').forEach(function (bar) {
+    if (bar.closest('.c-ch')) return;
+    bar.querySelectorAll('.c-seg').forEach(function (s) {
+      function show() { bar.querySelectorAll('.c-seg').forEach(function (o) { o.classList.toggle('on', o === s); }); tip.textContent = s.dataset.tip; }
+      s.addEventListener('click', show);
+      s.addEventListener('mouseenter', show);
+      s.addEventListener('focus', show);
+    });
+    bar.addEventListener('mouseleave', function () { if (!bar.querySelector('.c-seg:focus')) { bar.querySelectorAll('.c-seg').forEach(function (o) { o.classList.remove('on'); }); tip.textContent = base; } });
+  });
+});
+</script>
 <!-- 공통 푸딩 메뉴: 개인 메모는 브라우저 저장, 게시판은 준비 중. -->
 <style>
   html.show-intro .pf-root { visibility: hidden; }
